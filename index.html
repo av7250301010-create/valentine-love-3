@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffb6c1, #ffc0cb);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+  }
+
+  .box {
+    text-align: center;
+  }
+
+  h1 {
+    color: #fff;
+    font-size: 2rem;
+    margin-bottom: 20px;
+  }
+
+  .buttons {
+    position: relative;
+    height: 150px;
+  }
+
+  button {
+    padding: 14px 26px;
+    font-size: 1.2rem;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    position: absolute;
+  }
+
+  #yesBtn {
+    background: #ff3366;
+    color: white;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+
+  #noBtn {
+    background: #ffffff;
+    color: #333;
+    top: 70px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+  <h1>Will you be my Valentine? 💕🥰</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">YES 💖</button>
+    <button id="noBtn">NO 😜</button>
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+
+  let yesScale = 1;
+  let noClicks = 0;
+
+  const noTexts = [
+    "Are you sure? 😏",
+    "Think again 💭",
+    "Pretty please 🥺",
+    "Last chance 😳",
+    "NO 😜"
+  ];
+
+  noBtn.addEventListener("click", () => {
+    // Move NO button randomly
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 120);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+
+    // YES button grows 2x gradually
+    yesScale += 0.4;
+    yesBtn.style.transform = `translateX(-50%) scale(${yesScale})`;
+
+    // Change NO text
+    if (noClicks < noTexts.length - 1) {
+      noBtn.textContent = noTexts[noClicks];
+    } else {
+      noBtn.textContent = "NO 😜";
+    }
+
+    noClicks++;
+  });
+
+  yesBtn.addEventListener("click", () => {
+    document.body.innerHTML = `
+      <div style="
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        height:100vh;
+        background:white;
+        text-align:center;
+        font-family:Poppins;
+      ">
+        <h1 style="color:#ff3366;">
+          Yayyy!! 💖🎉<br>
+          You just made my heart very happy 😍💌
+        </h1>
+      </div>
+    `;
+  });
+</script>
+
+</body>
+</html>
